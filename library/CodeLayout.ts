@@ -823,6 +823,9 @@ export class CodeLayoutPanelInternal extends LateClass implements CodeLayoutPane
       visible: this.visible,
       showBadge: this.showBadge,
       size: this.size,
+      title: this.title,
+      tooltip: this.tooltip,
+      data: this.data,
       children: this.children.map(p => p.toJson()),
     }
   }
@@ -833,6 +836,12 @@ export class CodeLayoutPanelInternal extends LateClass implements CodeLayoutPane
     this.visible = json.visible;
     this.showBadge = json.showBadge;
     this.size = json.size;
+    if (json.title !== undefined)
+      this.title = json.title;
+    if (json.tooltip !== undefined)
+      this.tooltip = json.tooltip;
+    if (json.data !== undefined)
+      this.data = json.data;
   }
 }
 /**
